@@ -35,25 +35,23 @@ const Characters = ({ characters = [], onPrev, onNext, info, resetCharacters, pa
   };
   return (
     <div className='characters'>
-      <h1>Characters</h1>
+      <h1>Personajes del Multiverso</h1>
 
-      <div className='card controls-card' style={{ marginBottom: 12, padding: 12 }}>
-  <div className='top-row' style={{ marginBottom: 10 }}>
-          <div>
-            <button onClick={onPrev} disabled={!info || !info.prev} className='btn-page'>
-              &lt; Anterior
-            </button>
+      <div className='controls-card'>
+        <div className='top-row'>
+          <button onClick={onPrev} disabled={!info || !info.prev} className='btn-page'>
+            Anterior
+          </button>
+          <div style={{ color: '#6c757d', fontWeight: '500' }}>
+            {info && `Página ${page} de ${info.pages}`}
           </div>
-          <div>
-            <button onClick={onNext} disabled={!info || !info.next} className='btn-page'>
-              Siguiente &gt;
-            </button>
-          </div>
+          <button onClick={onNext} disabled={!info || !info.next} className='btn-page'>
+            Siguiente
+          </button>
         </div>
 
-        {}
-  <div className='search-row'>
-          <label style={{ marginRight: 6 }}>Nombre:</label>
+        <div className='search-row'>
+          <label>Buscar personaje:</label>
           <input
             value={name}
             onChange={(e) => {
@@ -64,69 +62,108 @@ const Characters = ({ characters = [], onPrev, onNext, info, resetCharacters, pa
               }
             }}
             onKeyDown={(e) => { if (e.key === 'Enter') handleSearch(); }}
-            placeholder='Buscar por nombre'
+            placeholder='Ingresa el nombre del personaje...'
           />
-          <button onClick={handleSearch} className='btn-search'>Buscar</button>
+          <button onClick={handleSearch} className='btn-search'>
+            Buscar
+          </button>
         </div>
       </div>
 
       {characters.length === 0 ? (
-        <div style={{ padding: 20 }}>
-          <p>No se encontraron personajes.</p>
-          <button className='btn-search' onClick={resetCharacters}>Volver al Inicio</button>
+        <div style={{ 
+          padding: '3rem', 
+          textAlign: 'center',
+          background: '#ffffff',
+          borderRadius: '0.5rem',
+          margin: '2rem 0',
+          border: '1px solid #dee2e6'
+        }}>
+          <h3 style={{ color: '#6c757d', marginBottom: '1rem' }}>
+            No se encontraron personajes
+          </h3>
+          <p style={{ color: '#6c757d', marginBottom: '2rem' }}>
+            Intenta con otro nombre o explora todos los personajes
+          </p>
+          <button className='btn-search' onClick={resetCharacters}>
+            Volver al Inicio
+          </button>
         </div>
       ) : (
         <>
-          <span className='back-home' onClick={resetCharacters}>Volver al Inicio</span>
+          <span className='back-home' onClick={resetCharacters}>
+            Volver al Inicio
+          </span>
+          
+          <div style={{ 
+            color: '#495057', 
+            textAlign: 'center', 
+            margin: '1rem 0',
+            fontSize: '1.1rem',
+            fontWeight: '500'
+          }}>
+            Mostrando {characters.length} personajes
+          </div>
+
           <div className='container-characters'>
-            {
-              characters.map((character) => (
-                <div className='character-container' key={character.id}>
-                  <div>
-                    <img src={character.image} alt={character.name}/>
-                  </div>
-                  
-                  <div>
-                    <h3>{character.name}</h3>
-                    <h6>
-                      {character.status === 'Alive' && (
-                        <>
-                          <span className='alive'></span> Alive
-                        </>
-                      )}
-                      {character.status === 'Dead' && (
-                        <>
-                          <span className='dead'></span> Dead
-                        </>
-                      )}
-                      {character.status === 'unknown' && (
-                        <>
-                          <span className='unknown'></span> Unknown
-                        </>
-                      )}
-                    </h6>
+            {characters.map((character) => (
+              <div className='character-container' key={character.id}>
+                <img src={character.image} alt={character.name}/>
+                
+                <h3>{character.name}</h3>
+                <h6>
+                  {character.status === 'Alive' && (
+                    <>
+                      <span className='alive'></span> 
+                      <span style={{ color: '#28a745' }}>Vivo</span>
+                    </>
+                  )}
+                  {character.status === 'Dead' && (
+                    <>
+                      <span className='dead'></span> 
+                      <span style={{ color: '#dc3545' }}>Muerto</span>
+                    </>
+                  )}
+                  {character.status === 'unknown' && (
+                    <>
+                      <span className='unknown'></span> 
+                      <span style={{ color: '#6c757d' }}>Desconocido</span>
+                    </>
+                  )}
+                </h6>
 
-                    <p><strong>Species:</strong> {character.species}</p>
-                    <p><strong>Origin:</strong> {character.origin.name}</p>
-                    <p><strong>Location:</strong> {character.location.name}</p>
-                  </div>
-                </div>
-              ))
-            }
-            </div>
-          <span className='back-home' onClick={resetCharacters}>Volver al Inicio</span>
+                <p><strong>Especie:</strong> {character.species}</p>
+                <p><strong>Origen:</strong> {character.origin.name}</p>
+                <p><strong>Ubicación:</strong> {character.location.name}</p>
+              </div>
+            ))}
+          </div>
+          
+          <span className='back-home' onClick={resetCharacters}>
+            Volver al Inicio
+          </span>
 
-          <div className='card pagination-card' style={{ marginTop: 12, padding: 12 }}>
-            <div style={{ display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <button onClick={onPrev} disabled={!info || !info.prev} className='btn-page'>Anterior</button>
+          <div className='pagination-card'>
+            <div>
+              <button onClick={onPrev} disabled={!info || !info.prev} className='btn-page'>
+                Anterior
+              </button>
               {getPageList().map((p, idx) => (
                 p === '...' ? (
-                  <span key={`e-${idx}`} style={{ padding: '6px 10px' }}>...</span>
+                  <span key={`e-${idx}`}>...</span>
                 ) : (
-                  <button key={p} onClick={() => goToPage(p)} className={"btn-page" + (p === page ? ' active' : '')} style={{ fontWeight: p === page ? '700' : '400' }}>{p}</button>
+                  <button 
+                    key={p} 
+                    onClick={() => goToPage(p)} 
+                    className={`btn-page${p === page ? ' active' : ''}`}
+                  >
+                    {p}
+                  </button>
                 )
               ))}
-              <button onClick={onNext} disabled={!info || !info.next} className='btn-page'>Siguiente</button>
+              <button onClick={onNext} disabled={!info || !info.next} className='btn-page'>
+                Siguiente
+              </button>
             </div>
           </div>
         </>

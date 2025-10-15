@@ -65,6 +65,9 @@ const App = () => {
     <div className="App">
       <header>
         <h1 className="title">Rick & Morty</h1>
+        <p style={{ color: '#6c757d', fontSize: '1.1rem', marginBottom: '2rem' }}>
+          Explora el multiverso de Rick y Morty
+        </p>
         {characters && characters.length > 0 ? (
           <Characters
             characters={characters}
@@ -77,17 +80,41 @@ const App = () => {
             onLoadPage={(p) => { setPage(p); fetchCharacters(p); }}
           />
         ) : (
-          <>
+          <div style={{ textAlign: 'center' }}>
             <img src={imagenRickMorty} alt="Rick&Morty" className="img-home" />
-            <br />
-            <div style={{ marginTop: 12 }}>
+            <div style={{ marginTop: '2rem' }}>
               <button onClick={() => fetchCharacters(1)} className="btn-search">
-                Buscar Personajes
+                Explorar Personajes
               </button>
             </div>
-            {loading && <p>Cargando...</p>}
-            {error && <p style={{ color: 'red' }}>{error}</p>}
-          </>
+            {loading && (
+              <div style={{ marginTop: '2rem' }}>
+                <div style={{ 
+                  display: 'inline-block', 
+                  padding: '1rem 2rem', 
+                  background: 'rgba(255, 255, 255, 0.9)', 
+                  borderRadius: '0.5rem',
+                  color: '#667eea',
+                  fontWeight: '500' 
+                }}>
+                  Cargando personajes...
+                </div>
+              </div>
+            )}
+            {error && (
+              <div style={{ 
+                marginTop: '2rem',
+                padding: '1rem 2rem',
+                background: 'rgba(220, 53, 69, 0.1)',
+                border: '1px solid rgba(220, 53, 69, 0.3)',
+                borderRadius: '0.5rem',
+                color: '#dc3545',
+                fontWeight: '500'
+              }}>
+                Error: {error}
+              </div>
+            )}
+          </div>
         )}
       </header>
     </div>
